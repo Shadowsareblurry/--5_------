@@ -14,7 +14,13 @@ BASE_URL = "https://petstore.swagger.io/v2"
 class PetstoreClient:
     def __init__(self, base_url=BASE_URL):
         self.base_url = base_url
-        self.headers = {"Content-Type": "application/json"}
+        self.headers = {
+            "Content-Type": "application/json",
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 Chrome/120.0 Safari/537.36"
+            ),
+        }
 
     def _request(self, method, path, data=None, expected_error=False):
         url = f"{self.base_url}/{path}"
